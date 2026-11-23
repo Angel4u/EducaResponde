@@ -1,0 +1,5 @@
+username,password,firstname,lastname,email,institution,department,cohort1,course1,role1,course2,role2,course3,role3
+15111222-3,Educa2026!,Carla,Díaz,utp@colegioejemplo.cl,Colegio Ejemplo (RBD 99999),Equipo Directivo / UTP,RBD99999_DIRECTIVOS,Liderazgo-UTP-PME,student,Normativa-D67-RICE,student,,
+18234567-k,Educa2026!,María,Pérez,mperez@colegioejemplo.cl,Colegio Ejemplo (RBD 99999),Cuerpo Docente,RBD99999_PROFESORES,Syscol-SIMCE-DIA,student,STEM-ABP-Lector,student,CIENCIAS-8A-12345,editingteacher
+22987654-1,Educa2026!,Lucas,Soto,lsoto@colegioejemplo.cl,Colegio Ejemplo (RBD 99999),Estudiantes 8°A,RBD99999_ALUMNOS_8A,CIENCIAS-8A-12345,student,,,,
+23111222-5,Educa2026!,Sofía,Rojas,srojas@colegioejemplo.cl,Colegio Ejemplo (RBD 99999),Estudiantes 8°A,RBD99999_ALUMNOS_8A,CIENCIAS-8A-12345,student,,,,

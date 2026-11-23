@@ -6,10 +6,7 @@ import {
   BookOpenText,
   LogIn,
   ExternalLink,
-  Users,
-  ShieldCheck,
   Sparkles,
-  ChevronDown,
 } from "lucide-react";
 
 const links = [
@@ -33,11 +30,9 @@ const MOODLE_URL =
 
 export function Navbar({ setView = () => {}, currentView = "landing" }: NavbarProps) {
   const [open, setOpen] = useState(false);
-  const [roleMenuOpen, setRoleMenuOpen] = useState(false);
 
   const handleAnchorClick = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
     setOpen(false);
-    setRoleMenuOpen(false);
     if (currentView !== "landing") {
       e.preventDefault();
       setView("landing");
@@ -101,7 +96,6 @@ export function Navbar({ setView = () => {}, currentView = "landing" }: NavbarPr
             type="button"
             onClick={() => {
               setView("cursos");
-              setRoleMenuOpen(false);
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
             className={`inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-xl bg-yellow-500 px-4 py-2.5 text-sm font-bold text-slate-900 shadow-xs transition-all hover:bg-yellow-400 hover:shadow-md ${
@@ -114,102 +108,18 @@ export function Navbar({ setView = () => {}, currentView = "landing" }: NavbarPr
             <span>Cursos CPA</span>
           </button>
 
-          {/* Selector de Acceso a Plataforma por Rol */}
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => setRoleMenuOpen((v) => !v)}
-              className="inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-all hover:bg-slate-800 hover:shadow-md"
-            >
-              <LogIn className="h-4 w-4 shrink-0 text-yellow-400" />
-              <span>Aula Virtual</span>
-              <ChevronDown className="h-3.5 w-3.5 shrink-0 text-slate-400" />
-            </button>
-
-            {roleMenuOpen && (
-              <div className="absolute right-0 mt-2.5 w-80 rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl">
-                <div className="border-b border-slate-100 px-3 py-2">
-                  <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
-                    Selecciona tu Perfil de Ingreso
-                  </p>
-                  <p className="text-xs font-semibold text-slate-700">
-                    ¿Con qué rol ingresas a EducaResponde?
-                  </p>
-                </div>
-
-                <div className="mt-2 space-y-1.5">
-                  <a
-                    href={MOODLE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => setRoleMenuOpen(false)}
-                    className="flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-slate-50"
-                  >
-                    <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-yellow-500 text-slate-900 font-bold">
-                      <GraduationCap className="h-5 w-5" />
-                    </span>
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-extrabold text-slate-900">
-                          Ingresar como Profesor(a)
-                        </span>
-                        <ExternalLink className="h-3 w-3 text-slate-400" />
-                      </div>
-                      <p className="mt-0.5 text-[11px] leading-snug text-slate-600">
-                        Aula Virtual Moodle: Capacitaciones CPA, planificaciones, clases, PPTs, guías y evaluaciones.
-                      </p>
-                    </div>
-                  </a>
-
-                  <a
-                    href={MOODLE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => setRoleMenuOpen(false)}
-                    className="flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-slate-50"
-                  >
-                    <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-slate-900 text-yellow-400 font-bold">
-                      <ShieldCheck className="h-5 w-5" />
-                    </span>
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-extrabold text-slate-900">
-                          Ingresar como Directivo / UTP
-                        </span>
-                        <ExternalLink className="h-3 w-3 text-slate-400" />
-                      </div>
-                      <p className="mt-0.5 text-[11px] leading-snug text-slate-600">
-                        Modelo de Gestión UTP, Buscador de Dictámenes y Ordinarios, Carta Gantt, Actas y Carpeta PME.
-                      </p>
-                    </div>
-                  </a>
-
-                  <a
-                    href={MOODLE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => setRoleMenuOpen(false)}
-                    className="flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-slate-50"
-                  >
-                    <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-blue-50 text-blue-700 font-bold">
-                      <Users className="h-5 w-5" />
-                    </span>
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-extrabold text-slate-900">
-                          Ingresar como Estudiante
-                        </span>
-                        <ExternalLink className="h-3 w-3 text-slate-400" />
-                      </div>
-                      <p className="mt-0.5 text-[11px] leading-snug text-slate-600">
-                        Aula tipo Classroom: Clases semanales, ensayos SIMCE/DIA, Plan Lector y mi desempeño.
-                      </p>
-                    </div>
-                  </a>
-                </div>
-              </div>
-            )}
-          </div>
+          {/* Acceso Único Inteligente al Aula Virtual (Estilo USACH: detecta tu rol por correo) */}
+          <a
+            href={MOODLE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Ingresa con tu correo institucional: el sistema detecta automáticamente si eres Directivo, Profesor o Estudiante"
+            className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-all hover:bg-slate-800 hover:shadow-md"
+          >
+            <LogIn className="h-4 w-4 shrink-0 text-yellow-400" />
+            <span>Aula Virtual</span>
+            <ExternalLink className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+          </a>
         </div>
 
         {/* Botón Hamburguesa Mobile */}
