@@ -9,32 +9,28 @@ import { About } from "./components/landing/About";
 import { Contact } from "./components/landing/Contact";
 import { Footer } from "./components/landing/Footer";
 import { WhatsAppFAB } from "./components/landing/WhatsAppFAB";
-import { CursosView } from "./components/landing/CursosView";
+import { LegalModal, CookieConsentBanner } from "./components/landing/LegalModals";
 
 function App() {
-  const [view, setView] = useState("landing");
+  const [legalDoc, setLegalDoc] = useState(null);
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-slate-900">
-      <Navbar setView={setView} currentView={view} />
+      <Navbar />
 
       <main className="flex-1">
-        {view === "landing" && (
-          <>
-            <Hero setView={setView} />
-            <TrustBadges />
-            <Services setView={setView} />
-            <Projects setView={setView} />
-            <Methodology />
-            <About />
-            <Contact />
-          </>
-        )}
-
-        {view === "cursos" && <CursosView setView={setView} />}
+        <Hero />
+        <TrustBadges />
+        <Services />
+        <Projects />
+        <Methodology />
+        <About />
+        <Contact />
       </main>
 
-      <Footer setView={setView} />
+      <Footer onOpenLegal={setLegalDoc} />
+      <CookieConsentBanner onOpenLegal={setLegalDoc} />
+      <LegalModal activeDoc={legalDoc} onClose={() => setLegalDoc(null)} />
       <WhatsAppFAB />
     </div>
   );

@@ -7,14 +7,9 @@ import {
   Users,
   CheckCircle2,
   ExternalLink,
-  BookOpenText,
+  Building2,
   Sparkles,
 } from "lucide-react";
-import type { ViewMode } from "./Navbar";
-
-export interface ProjectsProps {
-  setView?: (view: ViewMode) => void;
-}
 
 interface MetricItem {
   label: string;
@@ -46,9 +41,9 @@ const rolesPlataforma: RolPlataforma[] = [
     subtitulo: "Aula Virtual Moodle + Material Digital de Clases",
     preguntaIngreso: "¿Eres Profesor(a)?",
     rolBoton: "Profesor(a)",
-    titulo: "Capacitaciones CPA, Certificaciones por Horas y Clases Listas para el Aula",
+    titulo: "Comunidades CPA, Certificaciones por Horas y Clases Listas para el Aula",
     descripcion:
-      "Al ingresar con su perfil docente, el profesor accede en Moodle a sus cursos de capacitación y Comunidades Profesionales de Aprendizaje (CPA) con todos sus módulos, clases, evaluaciones y certificados con horas cronológicas. Además, dispone de un banco de material digital adquirido por la escuela para construir sus clases.",
+      "Al ingresar con su cuenta institucional asignada al convenio de su colegio, el docente accede en Moodle a sus Comunidades Profesionales de Aprendizaje (CPA) con todos sus módulos, clases, evaluaciones y certificados con horas cronológicas, además del banco de material digital adquirido por la escuela.",
     funcionalidades: [
       "Acceso a módulos de perfeccionamiento docente con cápsulas en video, guías y evaluaciones",
       "Certificaciones oficiales con cantidad de horas cronológicas para desarrollo profesional",
@@ -74,7 +69,7 @@ const rolesPlataforma: RolPlataforma[] = [
     ],
     ejemploPracticoTitulo: "Ejemplo real en plataforma (Cápsula + Kit de Aula):",
     ejemploPracticoTexto:
-      "El profesor recibe capacitación sobre evaluaciones curriculares y, al mismo tiempo, dispone del paquete completo de la clase semanal (ej. 'Cambio Climático': planificación, PPT, video, guía y evaluación) listo para trabajar con su curso.",
+      "El profesor recibe acompañamiento sobre evaluaciones curriculares y, al mismo tiempo, dispone del paquete completo de la clase semanal (ej. 'Cambio Climático': planificación, PPT, video, guía y evaluación) listo para trabajar con su curso.",
   },
   {
     id: 2,
@@ -84,7 +79,7 @@ const rolesPlataforma: RolPlataforma[] = [
     rolBoton: "Directivo / Jefe UTP",
     titulo: "Buscador de Política Regulatoria, Modelos Base y Evidencias PME al Día",
     descripcion:
-      "Una plataforma diseñada exclusivamente para capacitar y acompañar a Directores, Jefes UTP, Curriculistas, Evaluadores y Jefes de Departamento. Integra un buscador informativo de dictámenes, ordinarios y decretos junto con un Modelo de Gestión lleno de insumos y modelos base listos para aplicar.",
+      "Una plataforma diseñada exclusivamente para acompañar a Directores, Jefes UTP, Curriculistas, Evaluadores y Jefes de Departamento. Integra un buscador informativo de dictámenes, ordinarios y decretos junto con un Modelo de Gestión lleno de insumos y modelos base listos para aplicar.",
     funcionalidades: [
       "Buscador de dictámenes, ordinarios y decretos: ¿Cuál es el Decreto 67? ¿Cómo adecuar una prueba?",
       "Ruta 'Voy a ser UTP por primera vez: ¿Qué insumos debo tener para llenar la plataforma PME?'",
@@ -108,9 +103,9 @@ const rolesPlataforma: RolPlataforma[] = [
         detail: "Escaneo y carga inmediata para solo compactar y entregar",
       },
     ],
-    ejemploPracticoTitulo: "Capacitación Directiva distinta a la de Aula:",
+    ejemploPracticoTitulo: "Acompañamiento Directivo distinto al de Aula:",
     ejemploPracticoTexto:
-      "“Si debes elaborar un Protocolo de Repitencia o el Calendario Anual de Evaluaciones, aquí encuentras la clase explicativa de nuestra especialista más el modelo base editable de Carta Gantt y Protocolo indicando exactamente dónde y cómo aplicarlo.”",
+      "“Si debes elaborar un Protocolo de Repitencia o el Calendario Anual de Evaluaciones, aquí encuentras la sesión explicativa de nuestra especialista más el modelo base editable de Carta Gantt y Protocolo indicando exactamente dónde y cómo aplicarlo.”",
   },
   {
     id: 3,
@@ -120,7 +115,7 @@ const rolesPlataforma: RolPlataforma[] = [
     rolBoton: "Estudiante",
     titulo: "Seguimiento de Desempeño SIMCE/DIA, Plan Lector y Clases Semanales",
     descripcion:
-      "Las y los estudiantes acceden a una interfaz clara tipo Classroom donde visualizan sus módulos de clase semanales asignados por sus profesores, rinden evaluaciones diagnósticas y formativas, participan en el Plan Lector y revisan la evolución de su desempeño.",
+      "Las y los estudiantes de los establecimientos en convenio acceden a una interfaz clara tipo Classroom donde visualizan únicamente sus cursos inscritos, rinden evaluaciones diagnósticas y formativas, participan en el Plan Lector y revisan la evolución de su desempeño.",
     funcionalidades: [
       "Acceso tipo Classroom a las clases de la semana: video del profesor, PPT, guía y evaluación",
       "Integración con el sistema anual de evaluaciones externas validadas con DIA y ensayos SIMCE",
@@ -150,7 +145,7 @@ const rolesPlataforma: RolPlataforma[] = [
   },
 ];
 
-export function Projects({ setView }: ProjectsProps) {
+export function Projects() {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const rolActual = rolesPlataforma[currentIndex];
@@ -176,7 +171,7 @@ export function Projects({ setView }: ProjectsProps) {
               ¿Cómo funciona EducaResponde para cada integrante del colegio?
             </h2>
             <p className="mt-4 text-lg text-slate-600">
-              Nuestra plataforma integra el acceso según el perfil del usuario: <strong className="font-semibold text-slate-900">Profesor(a), Equipo Directivo / UTP o Estudiante</strong>, conectando las capacitaciones Moodle con el trabajo real de aula y la gestión institucional.
+              Nuestra plataforma detecta automáticamente el perfil al iniciar sesión: <strong className="font-semibold text-slate-900">Profesor(a), Equipo Directivo / UTP o Estudiante</strong>, mostrando exclusivamente los recursos y cursos asociados a su establecimiento.
             </p>
           </div>
 
@@ -236,7 +231,7 @@ export function Projects({ setView }: ProjectsProps) {
                 </div>
               </div>
 
-              {/* Caso práctico del diálogo de la transcripción */}
+              {/* Caso práctico */}
               <div className="mt-8 rounded-xl border border-yellow-500/35 bg-yellow-50/60 p-4">
                 <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-slate-900">
                   {rolActual.id === 1 && <GraduationCap className="h-4 w-4 text-yellow-600" />}
@@ -291,19 +286,13 @@ export function Projects({ setView }: ProjectsProps) {
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
 
-                {setView && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setView("cursos");
-                      window.scrollTo({ top: 0, behavior: "smooth" });
-                    }}
-                    className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs font-bold text-white transition-colors hover:border-yellow-400 hover:text-yellow-400"
-                  >
-                    <BookOpenText className="h-3.5 w-3.5" />
-                    <span>Ver Módulos y Horas de Certificación</span>
-                  </button>
-                )}
+                <a
+                  href="#contacto"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs font-bold text-white transition-colors hover:border-yellow-400 hover:text-yellow-400"
+                >
+                  <Building2 className="h-3.5 w-3.5" />
+                  <span>Contratar Convenio para mi Colegio</span>
+                </a>
               </div>
             </div>
           </div>

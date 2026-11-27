@@ -1,6 +1,6 @@
 import {
   ArrowRight,
-  BookOpenText,
+  Building2,
   CheckCircle2,
   ShieldCheck,
   GraduationCap,
@@ -9,16 +9,11 @@ import {
   Cpu,
   ExternalLink,
 } from "lucide-react";
-import type { ViewMode } from "./Navbar";
-
-export interface HeroProps {
-  setView?: (view: ViewMode) => void;
-}
 
 const MOODLE_URL =
   import.meta.env.VITE_MOODLE_URL || "https://aula.educaresponde.cl/login/index.php";
 
-export function Hero({ setView = () => {} }: HeroProps) {
+export function Hero() {
   return (
     <section
       id="inicio"
@@ -34,7 +29,7 @@ export function Hero({ setView = () => {} }: HeroProps) {
           {/* Etiqueta superior */}
           <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-slate-700/90 bg-slate-800/80 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-yellow-400 shadow-xs backdrop-blur-xs">
             <ShieldCheck className="h-4 w-4 text-yellow-400" />
-            <span>Las 4 Dimensiones de la Gestión Institucional Escolar</span>
+            <span>Soluciones Exclusivas B2B para Establecimientos Educacionales</span>
           </div>
 
           <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-white md:text-5xl lg:text-[3.25rem] lg:leading-[1.13]">
@@ -45,24 +40,20 @@ export function Hero({ setView = () => {} }: HeroProps) {
           </h1>
 
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300 md:text-xl">
-            <strong className="font-semibold text-white">EducaResponde</strong> articula el trabajo de{" "}
-            <strong className="font-semibold text-white">Equipos Directivos, Jefes UTP, Profesores y Estudiantes</strong>{" "}
+            <strong className="font-semibold text-white">EducaResponde</strong> acompaña institucionalmente a{" "}
+            <strong className="font-semibold text-white">Sostenedores, Directores y Jefes UTP</strong>{" "}
             mediante Comunidades Profesionales de Aprendizaje (Moodle), sistema anual de Evaluaciones Externas (DIA, SIMCE y Plan Lector), Modelos de Gestión Normativa e Innovación Pedagógica (STEM, ABP, Socioemocional y Laboratorios Interactivos).
           </p>
 
-          {/* Botones de Acción (CTAs) */}
+          {/* Botones de Acción (CTAs 100% Institucionales B2B) */}
           <div className="mt-9 flex flex-col items-stretch gap-4 sm:flex-row sm:items-center">
-            <button
-              type="button"
-              onClick={() => {
-                setView("cursos");
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }}
-              className="inline-flex cursor-pointer items-center justify-center gap-2.5 whitespace-nowrap rounded-xl bg-yellow-500 px-6 py-4 text-base font-bold text-slate-900 shadow-lg shadow-yellow-500/20 transition-all hover:-translate-y-0.5 hover:bg-yellow-400"
+            <a
+              href="#contacto"
+              className="inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-xl bg-yellow-500 px-6 py-4 text-base font-bold text-slate-900 shadow-lg shadow-yellow-500/20 transition-all hover:-translate-y-0.5 hover:bg-yellow-400"
             >
-              <BookOpenText className="h-5 w-5 shrink-0" />
-              <span>Ver Capacitaciones CPA</span>
-            </button>
+              <Building2 className="h-5 w-5 shrink-0" />
+              <span>Solicitar Reunión Institucional</span>
+            </a>
 
             <a
               href="#servicios"
@@ -122,7 +113,7 @@ export function Hero({ setView = () => {} }: HeroProps) {
                 Ecosistema Integral EducaResponde
               </span>
               <span className="text-xs font-semibold text-slate-400">
-                Acceso por Perfil
+                Convenios B2B Anuales
               </span>
             </div>
 
@@ -130,7 +121,7 @@ export function Hero({ setView = () => {} }: HeroProps) {
               Una plataforma conectada para cada rol de su comunidad educativa
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
-              Acompañamos la trayectoria anual del colegio integrando capacitación, evaluación externa y gestión directiva:
+              Acompañamos la trayectoria anual del establecimiento integrando perfeccionamiento docente, evaluación externa y gestión directiva:
             </p>
 
             <ul className="mt-5 space-y-3.5 text-sm text-slate-200">

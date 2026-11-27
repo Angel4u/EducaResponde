@@ -5,34 +5,27 @@ import {
   Cpu,
   ArrowRight,
   CheckCircle2,
-  BookOpenText,
   HeartHandshake,
   BookMarked,
   Network,
   FlaskConical,
 } from "lucide-react";
-import type { ViewMode } from "./Navbar";
-
-export interface ServicesProps {
-  setView?: (view: ViewMode) => void;
-}
 
 const cuatroFocos = [
   {
     numero: "Foco 01",
     icon: GraduationCap,
-    tag: "Plataforma Tipo Canva & Aula Moodle",
-    title: "Liderazgo Institucional y Capacitación Docente (CPA)",
+    tag: "Comunidades CPA & Aula Moodle",
+    title: "Liderazgo Institucional y Perfeccionamiento Docente (CPA)",
     description:
       "Desarrollamos Comunidades Profesionales de Aprendizaje Docente con los últimos paradigmas educativos nacionales y globales para fortalecer el núcleo pedagógico y lograr aprendizajes profundos.",
     bullets: [
-      "Módulos de liderazgo docente y capacitación certificada por cada área curricular",
+      "Módulos de liderazgo docente y perfeccionamiento certificado por área curricular",
       "Diseños pedagógicos institucionales con seguimiento y monitoreo oportuno",
       "Modelo de gestión para Directivos, Jefes UTP, Evaluadores y Jefes de Departamento",
-      "Acceso a planificaciones, clases, PPTs, guías y modelos base listos para aplicar",
+      "Acceso institucional a planificaciones, clases, PPTs, guías y modelos base listos para aplicar",
     ],
-    ctaLabel: "Explorar Módulos de Capacitación CPA",
-    isCatalogCta: true,
+    ctaLabel: "Consultar Implementación para mi Colegio",
   },
   {
     numero: "Foco 02",
@@ -47,8 +40,7 @@ const cuatroFocos = [
       "Seguimiento de Indicadores de Desarrollo Personal y Social (IDPS) y cobertura curricular",
       "Acompañamiento de especialistas en aula y protocolo de Restitución del Saber",
     ],
-    ctaLabel: "Ver Módulos de Evaluación y Syscol",
-    isCatalogCta: true,
+    ctaLabel: "Solicitar Plan Anual de Evaluaciones",
   },
   {
     numero: "Foco 03",
@@ -64,7 +56,6 @@ const cuatroFocos = [
       "Buscador y compendio de dictámenes, ordinarios y política regulatoria vigente",
     ],
     ctaLabel: "Solicitar Asesoría Normativa y Protocolos",
-    isCatalogCta: false,
   },
   {
     numero: "Foco 04",
@@ -80,7 +71,6 @@ const cuatroFocos = [
       "Recreos entretenidos con paneles interactivos que fortalecen la convivencia fuera del aula",
     ],
     ctaLabel: "Implementar Innovación en mi Colegio",
-    isCatalogCta: false,
   },
 ];
 
@@ -135,7 +125,7 @@ const modulosComplementarios = [
   },
 ];
 
-export function Services({ setView }: ServicesProps) {
+export function Services() {
   return (
     <section id="servicios" className="bg-white py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-4 md:px-8">
@@ -148,7 +138,7 @@ export function Services({ setView }: ServicesProps) {
             Cuatro focos principales para asegurar impactos reales en los aprendizajes
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-slate-600">
-            Realizamos un diseño estratégico de los planes anuales de su establecimiento, estableciendo focos de atención y trayectorias de mejora continua de manera transversal, integral e inclusiva.
+            Realizamos un diseño estratégico de los planes anuales de su establecimiento mediante convenios institucionales B2B, estableciendo focos de atención y trayectorias de mejora continua de manera transversal, integral e inclusiva.
           </p>
         </div>
 
@@ -195,35 +185,20 @@ export function Services({ setView }: ServicesProps) {
                 </ul>
 
                 <div className="mt-8 pt-2">
-                  {s.isCatalogCta && setView ? (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setView("cursos");
-                        window.scrollTo({ top: 0, behavior: "smooth" });
-                      }}
-                      className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-yellow-500 px-5 py-3.5 text-sm font-extrabold text-slate-900 shadow-xs transition-all hover:bg-yellow-400 hover:shadow-md"
-                    >
-                      <BookOpenText className="h-4 w-4" />
-                      {s.ctaLabel}
-                      <ArrowRight className="h-4 w-4" />
-                    </button>
-                  ) : (
-                    <a
-                      href="#contacto"
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-5 py-3.5 text-sm font-bold text-slate-900 transition-all hover:border-slate-900 hover:bg-slate-900 hover:text-white"
-                    >
-                      <span>{s.ctaLabel}</span>
-                      <ArrowRight className="h-4 w-4" />
-                    </a>
-                  )}
+                  <a
+                    href="#contacto"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-5 py-3.5 text-sm font-bold text-slate-900 transition-all hover:border-slate-900 hover:bg-slate-900 hover:text-white"
+                  >
+                    <span>{s.ctaLabel}</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </a>
                 </div>
               </article>
             );
           })}
         </div>
 
-        {/* SUB-SECCIÓN: MÓDULOS Y SERVICIOS COMPLEMENTARIOS DE LA TRANSCRIPCIÓN */}
+        {/* SUB-SECCIÓN: MÓDULOS Y SERVICIOS COMPLEMENTARIOS */}
         <div id="complementarios" className="mt-24 scroll-mt-24 border-t border-slate-200 pt-20">
           <div className="max-w-3xl">
             <span className="inline-block rounded-full bg-slate-900 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-yellow-400">
